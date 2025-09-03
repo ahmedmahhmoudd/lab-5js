@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+ <header class="wrap">
+    <h1>AJAX & Fetch Practice — 4 Mini Apps (Debugged)</h1>
+    <div class="tabs" id="tabs"></div>
+  </header>
+
+  <main>
+  
+    <section class="card" data-tab="1">
+      <h2>1) Weather (AJAX + Geolocation)</h2>
+      <p class="muted">XMLHttpRequest + Geolocation. <strong>ملاحظة مهمة:</strong> Geolocation يعمل فقط عندما تشغل الصفحة عبر <code class="muted">https://</code> أو <code class="muted">localhost</code>. انظر أسفل للحصول على تعليمات تشغيل محلي.</p>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <input id="weatherKey" placeholder="أدخل WeatherAPI Key (اختياري)" />
+        <button id="useLocBtn">Use My Location</button>
+        <button id="demoCairoBtn" class="secondary">Demo: Cairo (requires key)</button>
+        <button id="openMeteoBtn" class="secondary">Open‑Meteo Demo (no key)</button>
+      </div>
+
+      <div id="geoHint" class="result muted"></div>
+      <div class="result" id="weatherOut"></div>
+      <div class="result">
+        <div class="muted">Debug console (shows useful errors):</div>
+        <pre id="debug">Ready. Open browser console for more details.</pre>
+      </div>
+
+      <div class="result warn">
+        <div style="font-weight:700">If geolocation doesn't work</div>
+        <ol>
+          <li>شغّل الملف عبر خادم محلي. في مجلد الملف شغّل: <code>python -m http.server 8000</code> ثم افتح <code>http://localhost:8000</code>.</li>
+          <li>أو استخدم امتداد Live Server في VS Code.</li>
+          <li>إن لم يكن لديك WeatherAPI key، استخدم زر <strong>Open‑Meteo Demo</strong> (مجانياً).</li>
+        </ol>
+      </div>
+    </section>
+
+
+    <section class="card" data-tab="2" hidden>
+      <h2>2) GitHub User Finder</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="ghUser" placeholder="e.g. torvalds" />
+        <button id="ghBtn">Find User</button>
+      </div>
+      <div class="result" id="ghOut"></div>
+    </section>
+
+ 
+    <section class="card" data-tab="3" hidden>
+      <h2>3) Posts & Comments (JSONPlaceholder)</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select id="postLimit"><option value="3">3 posts</option><option value="5" selected>5 posts</option><option value="10">10 posts</option></select>
+        <button id="fetchThenBtn">Fetch (then/catch)</button>
+        <button id="fetchAsyncBtn" class="secondary">Fetch (async/await)</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+        <div class="result" id="thenOut"></div>
+        <div class="result" id="asyncOut"></div>
+      </div>
+    </section>
+
+    
+    <section class="card" data-tab="4" hidden>
+      <h2>4) Sequential vs Parallel</h2>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="spUserId" type="number" min="1" max="10" value="1" />
+        <button id="seqBtn">Run Sequential</button>
+        <button id="parBtn" class="secondary">Run Parallel</button>
+      </div>
+      <div class="result" id="spOut"></div>
+    </section>
+
+  </main>
+<script src="script.js"></script>
+</body>
+</html>
